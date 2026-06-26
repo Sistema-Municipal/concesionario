@@ -1,212 +1,102 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AutoDrive Premium — Reserva de Test Drive</title>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-
-  <!-- SweetAlert2 -->
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-  <!-- Estilos propios -->
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoDrive · Reservá tu Test Drive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- ═══════════════════════════════════════
-       TICKER / BANDA SUPERIOR
-  ═══════════════════════════════════════ -->
-  <div class="ticker-wrap">
-    <div class="ticker-track" id="tickerTrack">
-      <!-- Llenado dinámicamente por JS -->
-    </div>
-  </div>
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-orb orb-3"></div>
+<div class="grid-overlay"></div>
 
-  <!-- ═══════════════════════════════════════
-       HEADER
-  ═══════════════════════════════════════ -->
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand">
-        <i data-lucide="car" class="brand-icon"></i>
-        <div>
-          <span class="brand-name">AutoDrive</span>
-          <span class="brand-tagline">PREMIUM CONCESIONARIO</span>
-        </div>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 13l1.5-4.5A2 2 0 016.4 7h11.2a2 2 0 011.9 1.5L21 13M4 13h16v4a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H7v1a1 1 0 01-1 1H5a1 1 0 01-1-1v-4z" stroke="#0a0c18" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="7.5" cy="16.5" r="1.3" fill="#0a0c18"/>
+          <circle cx="16.5" cy="16.5" r="1.3" fill="#0a0c18"/>
+        </svg>
       </div>
-      <nav class="header-nav">
-        <button class="nav-btn active" data-tab="reserva">
-          <i data-lucide="calendar-plus"></i> Nueva Reserva
-        </button>
-        <button class="nav-btn" data-tab="panel">
-          <i data-lucide="layout-dashboard"></i> Panel Admin
-          <span class="badge" id="badgeCount">0</span>
-        </button>
-      </nav>
+      <div class="brand-text">Auto<span>Drive</span></div>
     </div>
+    <div class="pill-tag"><span class="dot"></span> Turnos en tiempo real</div>
   </header>
 
-  <!-- ═══════════════════════════════════════
-       MAIN
-  ═══════════════════════════════════════ -->
-  <main class="site-main">
+  <div class="hero">
+    <h1>Reservá tu <span class="grad">Test Drive</span> en segundos</h1>
+    <p>Elegí el auto que querés probar, la fecha y un asesor. El sistema valida disponibilidad y reasigna automáticamente si es necesario.</p>
+  </div>
 
-    <!-- ─── TAB: FORMULARIO DE RESERVA ─── -->
-    <section class="tab-panel active" id="tab-reserva">
+  <div class="panel">
+    <form id="form-reserva" autocomplete="off">
 
-      <div class="section-hero">
-        <p class="section-eyebrow">Caso 13.1 — Sistema de Turnos</p>
-        <h1 class="section-title">Reservá tu<br /><em>Test Drive</em></h1>
-        <p class="section-sub">Elegí el auto, la fecha y la franja horaria. Nosotros asignamos tu asesor.</p>
-      </div>
-
-      <div class="form-card">
-        <form id="reservaForm" novalidate>
-
-          <!-- Fila 1: Cliente y DNI -->
-          <div class="form-grid">
-            <div class="field-group">
-              <label class="field-label" for="clienteNombre">
-                <i data-lucide="user"></i> Nombre completo
-              </label>
-              <input type="text" id="clienteNombre" class="field-input" placeholder="Ej: Lucía Fernández" autocomplete="off" />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="clienteDni">
-                <i data-lucide="fingerprint"></i> DNI
-              </label>
-              <input type="text" id="clienteDni" class="field-input" placeholder="Ej: 38.271.490" autocomplete="off" />
-            </div>
-          </div>
-
-          <!-- Fila 2: Vehículo -->
-          <div class="field-group">
-            <label class="field-label" for="selectVehiculo">
-              <i data-lucide="car-front"></i> Vehículo para el test drive
-            </label>
-            <select id="selectVehiculo" class="field-select">
-              <option value="">— Seleccioná un modelo —</option>
-            </select>
-          </div>
-
-          <!-- Preview del auto seleccionado -->
-          <div class="vehicle-preview" id="vehiclePreview" style="display:none">
-            <div class="vp-emoji" id="vpEmoji">🚗</div>
-            <div class="vp-info">
-              <strong id="vpModelo">—</strong>
-              <span id="vpAnio">—</span>
-            </div>
-            <div class="vp-disponible">
-              <i data-lucide="check-circle"></i> Disponible
-            </div>
-          </div>
-
-          <!-- Fila 3: Fecha y Hora -->
-          <div class="form-grid">
-            <div class="field-group">
-              <label class="field-label" for="selectFecha">
-                <i data-lucide="calendar"></i> Fecha
-              </label>
-              <input type="date" id="selectFecha" class="field-input" />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="selectHora">
-                <i data-lucide="clock"></i> Horario
-              </label>
-              <select id="selectHora" class="field-select">
-                <option value="">— Elegí una franja —</option>
-                <option value="09:00">09:00 hs</option>
-                <option value="10:00">10:00 hs</option>
-                <option value="11:00">11:00 hs</option>
-                <option value="12:00">12:00 hs</option>
-                <option value="14:00">14:00 hs</option>
-                <option value="15:00">15:00 hs</option>
-                <option value="16:00">16:00 hs</option>
-                <option value="17:00">17:00 hs</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Fila 4: Asesor -->
-          <div class="field-group">
-            <label class="field-label" for="selectAsesor">
-              <i data-lucide="user-check"></i> Asesor comercial <span class="optional-tag">opcional</span>
-            </label>
-            <select id="selectAsesor" class="field-select">
-              <option value="auto">⚡ Asignación automática (recomendado)</option>
-            </select>
-          </div>
-
-          <!-- Botón submit -->
-          <button type="submit" class="btn-confirm">
-            <i data-lucide="zap"></i>
-            Confirmar Reserva
-          </button>
-
-        </form>
-      </div>
-
-    </section>
-
-    <!-- ─── TAB: PANEL ADMIN ─── -->
-    <section class="tab-panel" id="tab-panel">
-
-      <div class="section-hero">
-        <p class="section-eyebrow">Panel de Control</p>
-        <h1 class="section-title">Reservas<br /><em>Activas</em></h1>
-        <p class="section-sub">Vista en tiempo real del localStorage. Cancelá reservas para liberar turnos.</p>
-      </div>
-
-      <div class="panel-stats" id="panelStats">
-        <!-- Estadísticas generadas por JS -->
-      </div>
-
-      <div class="table-wrap">
-        <table class="reservas-table" id="reservasTable">
-          <thead>
-            <tr>
-              <th>ID Reserva</th>
-              <th>Cliente</th>
-              <th>DNI</th>
-              <th>Vehículo</th>
-              <th>Asesor</th>
-              <th>Fecha</th>
-              <th>Hora</th>
-              <th>Estado</th>
-              <th>Acción</th>
-            </tr>
-          </thead>
-          <tbody id="reservasTbody">
-            <!-- Filas generadas por JS -->
-          </tbody>
-        </table>
-        <div class="empty-state" id="emptyState" style="display:none">
-          <i data-lucide="inbox"></i>
-          <p>No hay reservas registradas todavía.</p>
-          <span>Las reservas confirmadas aparecerán aquí.</span>
+      <div class="grid-2">
+        <div class="field">
+          <label for="nombre">Nombre del cliente</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej: Juana Pérez" required>
+        </div>
+        <div class="field">
+          <label for="dni">DNI</label>
+          <input type="text" id="dni" name="dni" placeholder="Ej: 30123456" required>
         </div>
       </div>
 
-    </section>
+      <div class="field">
+        <label for="vehiculo_id">Vehículo</label>
+        <select id="vehiculo_id" name="vehiculo_id" required>
+          <option value="" disabled selected>Seleccioná un modelo</option>
+          <option value="1">Toyota Corolla Cross</option>
+          <option value="2">Volkswagen T-Cross</option>
+          <option value="3">Chevrolet Tracker</option>
+          <option value="4">Ford Territory</option>
+          <option value="5">Fiat Pulse</option>
+        </select>
+        <div class="hint">Los ID deben coincidir con los registros de la tabla <code>vehiculos</code>.</div>
+      </div>
 
-  </main>
+      <div class="grid-3">
+        <div class="field">
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" name="fecha" required>
+        </div>
+        <div class="field">
+          <label for="hora">Hora</label>
+          <input type="time" id="hora" name="hora" required>
+        </div>
+      </div>
 
-  <!-- ═══════════════════════════════════════
-       FOOTER
-  ═══════════════════════════════════════ -->
-  <footer class="site-footer">
-    <p>AutoDrive Premium &copy; 2025 — Sistema de Reservas | <span style="color:var(--gold)">Caso 13.1</span> — Datos en <code>localStorage</code></p>
-  </footer>
+      <div class="field">
+        <label for="asesor_id">Asesor</label>
+        <select id="asesor_id" name="asesor_id">
+          <option value="0" selected>Asignar automáticamente</option>
+          <option value="1">Martina Gómez</option>
+          <option value="2">Lucas Fernández</option>
+          <option value="3">Carolina Pérez</option>
+        </select>
+        <div class="hint">Si el asesor elegido no está disponible, el sistema asigna otro automáticamente.</div>
+      </div>
 
-  <!-- App JS -->
-  <script src="app.js"></script>
+      <button type="submit" class="submit-btn" id="btn-submit">
+        <span class="spinner"></span>
+        <span class="btn-label">Confirmar reserva</span>
+      </button>
+    </form>
+
+    <div id="resultado"></div>
+  </div>
+
+  <footer>AutoDrive &middot; Sistema de gestión de Test Drive</footer>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
