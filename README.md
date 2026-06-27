@@ -11,3 +11,4 @@ Colocar la carpeta en: `C:/xampp/htdocs/`
 
 ### Paso 4 — Abrir en el navegador
 Con XAMPP corriendo, acceder a:
+http://localhost/concesionario
